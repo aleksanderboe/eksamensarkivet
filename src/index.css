@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+  }
+}
+
+@layer utilities {
+  .pdf-frame {
+    @apply w-full rounded-xl border border-ink-200 bg-white shadow-sm;
+    min-height: 70vh;
+  }
+}
