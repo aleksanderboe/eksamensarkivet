@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { deleteExamRecord } from "../../api/exams";
 import type { Course, Exam } from "../../types";
-import { examLabel, examSortKey, hasSolution } from "../../types";
+import { examExtraNotes, examLabel, examSortKey, hasSolution } from "../../types";
 import ExamEditForm from "./ExamEditForm";
 
 interface ExamManageListProps {
@@ -128,49 +128,52 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
       ) : (
         <div className="max-h-[min(28rem,60vh)] overflow-y-auto rounded-xl border border-ink-200">
           <ul className="divide-y divide-ink-100">
-            {entries.map(({ course, exam }) => (
-              <li
-                key={exam.id}
-                className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
-                  editingKey === exam.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50"
-                }`}
-              >
-                <div className="min-w-0">
-                  <p className="font-medium text-ink-900 truncate">
-                    {course.code} — {examLabel(exam)}
-                    {exam.notes && (
-                      <span className="font-normal text-ink-500"> · {exam.notes}</span>
-                    )}
-                  </p>
-                  <p className="text-xs text-ink-400 truncate">
-                    {exam.id} · {hasSolution(exam) ? "Has solution" : "Exam only"}
-                  </p>
-                </div>
-                <div className="flex shrink-0 gap-2">
-                  <Link
-                    to={`/courses/${course.id}/exams/${exam.id}`}
-                    className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
-                  >
-                    View
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => setEditingKey(exam.id)}
-                    className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(exam)}
-                    disabled={deletingId === exam.id}
-                    className="rounded-lg border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
-                  >
-                    {deletingId === exam.id ? "..." : "Delete"}
-                  </button>
-                </div>
-              </li>
-            ))}
+            {entries.map(({ course, exam }) => {
+              const extraNotes = examExtraNotes(exam);
+              return (
+                <li
+                  key={exam.id}
+                  className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
+                    editingKey === exam.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50"
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <p className="font-medium text-ink-900 truncate">
+                      {course.code} &middot; {examLabel(exam)}
+                      {extraNotes && (
+                        <span className="font-normal text-ink-500"> &middot; {extraNotes}</span>
+                      )}
+                    </p>
+                    <p className="text-xs text-ink-400 truncate">
+                      {exam.id} &middot; {hasSolution(exam) ? "Has solution" : "Exam only"}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 gap-2">
+                    <Link
+                      to={`/courses/${course.id}/exams/${exam.id}`}
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                    >
+                      View
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setEditingKey(exam.id)}
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(exam)}
+                      disabled={deletingId === exam.id}
+                      className="rounded-lg border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-60"
+                    >
+                      {deletingId === exam.id ? "..." : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}

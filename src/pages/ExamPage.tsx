@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import PageLoader, { PageError } from "../components/PageLoader";
 import PdfViewer from "../components/PdfViewer";
 import { useExam } from "../hooks/useCatalog";
-import { examLabel, hasSolution, solutionPaths } from "../types";
+import { examExtraNotes, examLabel, hasSolution, solutionPaths } from "../types";
 
 type Tab = "exam" | "solution";
 
@@ -55,15 +55,15 @@ export default function ExamPage() {
             {course.code} - {course.title}
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-ink-950 sm:text-3xl">
-            {label} exam
+            {label}
           </h1>
           {exam.solutionInline && (
             <p className="mt-2 text-sm text-emerald-700">
               Solution is included in the exam PDF.
             </p>
           )}
-          {exam.notes && (
-            <p className="mt-2 text-sm text-ink-500">{exam.notes}</p>
+          {examExtraNotes(exam) && (
+            <p className="mt-2 text-sm text-ink-500">{examExtraNotes(exam)}</p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">

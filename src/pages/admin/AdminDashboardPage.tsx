@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import CourseManageList from "../../components/admin/CourseManageList";
 import ExamManageList from "../../components/admin/ExamManageList";
 import ExamUploadForm from "../../components/admin/ExamUploadForm";
 import PageLoader from "../../components/PageLoader";
 import { useAuth } from "../../contexts/AuthContext";
 import { useCatalog } from "../../hooks/useCatalog";
 
-type AdminTab = "upload" | "manage";
+type AdminTab = "courses" | "upload" | "manage";
 
 export default function AdminDashboardPage() {
   const { user, signOut } = useAuth();
@@ -43,7 +44,27 @@ export default function AdminDashboardPage() {
         </button>
       </div>
 
-      <div className="mt-8 inline-flex rounded-xl border border-ink-200 bg-white p-1">
+      <div className="mt-8 inline-flex flex-wrap rounded-xl border border-ink-200 bg-white p-1">
+        <button
+          type="button"
+          onClick={() => setTab("courses")}
+          className={`rounded-lg px-5 py-2.5 text-sm font-medium transition-colors ${
+            tab === "courses"
+              ? "bg-ink-900 text-white"
+              : "text-ink-600 hover:text-ink-900"
+          }`}
+        >
+          Manage courses
+          {!loading && courses.length > 0 && (
+            <span
+              className={`ml-2 rounded-full px-2 py-0.5 text-xs ${
+                tab === "courses" ? "bg-white/20" : "bg-ink-100 text-ink-600"
+              }`}
+            >
+              {courses.length}
+            </span>
+          )}
+        </button>
         <button
           type="button"
           onClick={() => setTab("upload")}
@@ -80,6 +101,16 @@ export default function AdminDashboardPage() {
       <section className="mt-6 rounded-2xl border border-ink-200 bg-white p-8">
         {loading ? (
           <PageLoader label="Loading..." />
+        ) : tab === "courses" ? (
+          <>
+            <h2 className="text-lg font-semibold text-ink-900">Manage courses</h2>
+            <p className="mt-1 text-sm text-ink-600">
+              Add, edit, or delete courses. Deleting a course also removes its exams.
+            </p>
+            <div className="mt-6">
+              <CourseManageList courses={courses} onChange={refetch} />
+            </div>
+          </>
         ) : tab === "upload" ? (
           <>
             <h2 className="text-lg font-semibold text-ink-900">Upload new exam</h2>
@@ -90,6 +121,7 @@ export default function AdminDashboardPage() {
                   refetch();
                   setTab("manage");
                 }}
+                onAddCourse={() => setTab("courses")}
               />
             </div>
           </>

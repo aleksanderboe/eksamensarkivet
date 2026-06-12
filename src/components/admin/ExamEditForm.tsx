@@ -2,8 +2,9 @@ import { FormEvent, useEffect, useState } from "react";
 import { updateExamRecord } from "../../api/exams";
 import { uploadPdf } from "../../api/upload";
 import { useAuth } from "../../contexts/AuthContext";
-import type { Course, Exam, Semester } from "../../types";
-import { examLabel, solutionPaths } from "../../types";
+import type { Course, Exam, ExamType, Semester } from "../../types";
+import { examLabel, normalizeExamType, solutionPaths } from "../../types";
+import ExamTypeSelect from "./ExamTypeSelect";
 
 interface ExamEditFormProps {
   course: Course;
@@ -21,7 +22,7 @@ export default function ExamEditForm({
   const { session } = useAuth();
   const [year, setYear] = useState(exam.year);
   const [semester, setSemester] = useState<Semester>(exam.semester);
-  const [notes, setNotes] = useState(exam.notes ?? "");
+  const [examType, setExamType] = useState<ExamType>(normalizeExamType(exam.notes));
   const [order, setOrder] = useState(exam.order ?? 0);
   const [solutionInline, setSolutionInline] = useState(Boolean(exam.solutionInline));
   const [examFile, setExamFile] = useState<File | null>(null);
@@ -32,7 +33,7 @@ export default function ExamEditForm({
   useEffect(() => {
     setYear(exam.year);
     setSemester(exam.semester);
-    setNotes(exam.notes ?? "");
+    setExamType(normalizeExamType(exam.notes));
     setOrder(exam.order ?? 0);
     setSolutionInline(Boolean(exam.solutionInline));
     setExamFile(null);
@@ -89,7 +90,7 @@ export default function ExamEditForm({
         solutionFileUrl,
         solutionFiles,
         solutionInline,
-        notes: notes.trim() || null,
+        notes: examType,
         order,
       });
 
@@ -109,7 +110,7 @@ export default function ExamEditForm({
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-ink-900">
-            Edit {course.code} — {examLabel(exam)}
+            Edit {course.code} &mdash; {examLabel(exam)}
           </p>
           <p className="text-xs text-ink-500 mt-0.5">ID: {exam.id}</p>
         </div>
@@ -154,11 +155,10 @@ export default function ExamEditForm({
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-ink-700">Notes</label>
-          <input
-            type="text"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
+          <label className="block text-sm font-medium text-ink-700">Exam type</label>
+          <ExamTypeSelect
+            value={examType}
+            onChange={setExamType}
             className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
           />
         </div>

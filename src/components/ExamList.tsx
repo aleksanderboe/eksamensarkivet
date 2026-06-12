@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Course, Exam } from "../types";
-import { examLabel, examSortKey, hasSolution } from "../types";
+import { examExtraNotes, examLabel, examSortKey, hasSolution } from "../types";
 
 interface ExamListProps {
   course: Course;
@@ -8,6 +8,7 @@ interface ExamListProps {
 
 function ExamRow({ course, exam }: { course: Course; exam: Exam }) {
   const solution = hasSolution(exam);
+  const extraNotes = examExtraNotes(exam);
 
   return (
     <Link
@@ -16,7 +17,9 @@ function ExamRow({ course, exam }: { course: Course; exam: Exam }) {
     >
       <div>
         <p className="font-medium text-ink-900">{examLabel(exam)}</p>
-        {exam.notes && <p className="mt-0.5 text-sm text-ink-500">{exam.notes}</p>}
+        {extraNotes && (
+          <p className="mt-0.5 text-sm text-ink-500">{extraNotes}</p>
+        )}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {solution ? (

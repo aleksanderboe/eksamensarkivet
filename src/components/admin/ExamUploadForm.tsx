@@ -1,21 +1,24 @@
 import { FormEvent, useEffect, useState } from "react";
 import { createExamRecord, uploadPdf } from "../../api/upload";
 import { useAuth } from "../../contexts/AuthContext";
-import type { Course, Semester } from "../../types";
+import type { Course, ExamType, Semester } from "../../types";
+import { DEFAULT_EXAM_TYPE } from "../../types";
+import ExamTypeSelect from "./ExamTypeSelect";
 
 interface ExamUploadFormProps {
   courses: Course[];
   onSuccess: () => void;
+  onAddCourse?: () => void;
 }
 
-export default function ExamUploadForm({ courses, onSuccess }: ExamUploadFormProps) {
+export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: ExamUploadFormProps) {
   const { session } = useAuth();
 
   const [courseId, setCourseId] = useState(courses[0]?.id ?? "");
   const [year, setYear] = useState(new Date().getFullYear());
   const [semester, setSemester] = useState<Semester>("spring");
   const [examId, setExamId] = useState("");
-  const [notes, setNotes] = useState("");
+  const [examType, setExamType] = useState<ExamType>(DEFAULT_EXAM_TYPE);
   const [order, setOrder] = useState(0);
   const [solutionInline, setSolutionInline] = useState(false);
   const [examFile, setExamFile] = useState<File | null>(null);
@@ -89,7 +92,7 @@ export default function ExamUploadForm({ courses, onSuccess }: ExamUploadFormPro
         examFileUrl: examUrl,
         solutionFileUrl: solutionUrl,
         solutionInline,
-        notes: notes.trim() || undefined,
+        notes: examType,
         order: order || undefined,
       });
 
@@ -97,7 +100,7 @@ export default function ExamUploadForm({ courses, onSuccess }: ExamUploadFormPro
       setExamFile(null);
       setSolutionFile(null);
       setExamId("");
-      setNotes("");
+      setExamType(DEFAULT_EXAM_TYPE);
       onSuccess();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");
@@ -108,9 +111,18 @@ export default function ExamUploadForm({ courses, onSuccess }: ExamUploadFormPro
 
   if (courses.length === 0) {
     return (
-      <p className="text-sm text-ink-600">
-        Add at least one course in Supabase before uploading exams.
-      </p>
+      <div className="text-sm text-ink-600">
+        <p>Add at least one course before uploading exams.</p>
+        {onAddCourse && (
+          <button
+            type="button"
+            onClick={onAddCourse}
+            className="mt-3 rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50"
+          >
+            Go to Manage courses
+          </button>
+        )}
+      </div>
     );
   }
 
@@ -198,17 +210,10 @@ export default function ExamUploadForm({ courses, onSuccess }: ExamUploadFormPro
         </div>
 
         <div>
-          <label htmlFor="notes" className="block text-sm font-medium text-ink-700">
-            Notes
+          <label htmlFor="examType" className="block text-sm font-medium text-ink-700">
+            Exam type
           </label>
-          <input
-            id="notes"
-            type="text"
-            placeholder="Ordinary exam, resit, etc."
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
-          />
+          <ExamTypeSelect id="examType" value={examType} onChange={setExamType} />
         </div>
       </div>
 

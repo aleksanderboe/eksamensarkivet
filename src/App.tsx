@@ -23,7 +23,17 @@ export default function App() {
         </Routes>
       </main>
       <footer className="border-t border-ink-200 bg-white py-8 mt-12">
-        <div className="mx-auto max-w-5xl px-4 text-center text-sm text-ink-500" />
+        <div className="mx-auto max-w-5xl px-4 text-center text-sm text-ink-500">
+          Made by{" "}
+          <a
+            href="https://www.linkedin.com/in/aleksanderbo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent-600 hover:underline"
+          >
+            Aleksander Bø
+          </a>
+        </div>
       </footer>
     </div>
   );
