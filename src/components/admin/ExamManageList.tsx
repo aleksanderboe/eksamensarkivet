@@ -79,22 +79,22 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
-        <label className="text-sm text-ink-600">
+        <label className="text-sm text-ink-600 dark:text-ink-400">
           Search
           <input
             type="search"
             placeholder="Course, year, exam ID..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 block w-full select-field"
           />
         </label>
-        <label className="text-sm text-ink-600">
+        <label className="text-sm text-ink-600 dark:text-ink-400">
           Course
           <select
             value={filterCourseId}
             onChange={(e) => setFilterCourseId(e.target.value)}
-            className="mt-1 block w-full sm:w-44 rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 block w-full sm:w-44 select-field"
           >
             <option value="">All</option>
             {courses.map((c) => (
@@ -109,6 +109,7 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
 
       {editingEntry && (
         <ExamEditForm
+          courses={courses}
           course={editingEntry.course}
           exam={editingEntry.exam}
           onCancel={() => setEditingKey(null)}
@@ -120,13 +121,13 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
       )}
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-400">{error}</p>
       )}
 
       {entries.length === 0 ? (
         <p className="text-sm text-ink-500 py-8 text-center">No exams match your search.</p>
       ) : (
-        <div className="max-h-[min(28rem,60vh)] overflow-y-auto rounded-xl border border-ink-200">
+        <div className="max-h-[min(28rem,60vh)] overflow-y-auto rounded-xl border border-ink-200 dark:border-ink-700">
           <ul className="divide-y divide-ink-100">
             {entries.map(({ course, exam }) => {
               const extraNotes = examExtraNotes(exam);
@@ -134,11 +135,11 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
                 <li
                   key={exam.id}
                   className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
-                    editingKey === exam.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50"
+                    editingKey === exam.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-ink-900 truncate">
+                    <p className="font-medium text-ink-900 truncate dark:text-ink-100">
                       {course.code} &middot; {examLabel(exam)}
                       {extraNotes && (
                         <span className="font-normal text-ink-500"> &middot; {extraNotes}</span>
@@ -151,14 +152,14 @@ export default function ExamManageList({ courses, onChange }: ExamManageListProp
                   <div className="flex shrink-0 gap-2">
                     <Link
                       to={`/courses/${course.id}/exams/${exam.id}`}
-                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white dark:border-ink-600 dark:text-ink-300 dark:hover:bg-ink-800"
                     >
                       View
                     </Link>
                     <button
                       type="button"
                       onClick={() => setEditingKey(exam.id)}
-                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white dark:border-ink-600 dark:text-ink-300 dark:hover:bg-ink-800"
                     >
                       Edit
                     </button>

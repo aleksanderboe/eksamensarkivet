@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import Breadcrumbs from "../components/Breadcrumbs";
 import PageLoader, { PageError } from "../components/PageLoader";
 import PdfViewer from "../components/PdfViewer";
 import { useExam } from "../hooks/useCatalog";
@@ -19,7 +20,7 @@ export default function ExamPage() {
   if (!result) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-ink-900">
+        <h1 className="font-display text-2xl font-bold text-ink-900 dark:text-ink-100">
           Exam not found
         </h1>
         <Link to="/" className="mt-4 inline-block text-accent-600 hover:underline">
@@ -37,40 +38,36 @@ export default function ExamPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <nav className="mb-6 text-sm text-ink-500">
-        <Link to="/" className="hover:text-ink-800">
-          Courses
-        </Link>
-        <span className="mx-2">/</span>
-        <Link to={`/courses/${course.id}`} className="hover:text-ink-800">
-          {course.code}
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-ink-800">{label}</span>
-      </nav>
+      <Breadcrumbs
+        items={[
+          { label: "Courses", to: "/" },
+          { label: course.code, to: `/courses/${course.id}` },
+          { label },
+        ]}
+      />
 
       <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-accent-600">
             {course.code} - {course.title}
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold text-ink-950 sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-bold text-ink-950 sm:text-3xl dark:text-ink-50">
             {label}
           </h1>
           {exam.solutionInline && (
-            <p className="mt-2 text-sm text-emerald-700">
+            <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">
               Solution is included in the exam PDF.
             </p>
           )}
           {examExtraNotes(exam) && (
-            <p className="mt-2 text-sm text-ink-500">{examExtraNotes(exam)}</p>
+            <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">{examExtraNotes(exam)}</p>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
           <a
             href={exam.examFile}
             download
-            className="rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50"
+            className="btn-outline"
           >
             Download exam
           </a>
@@ -79,7 +76,7 @@ export default function ExamPage() {
               key={file}
               href={file}
               download
-              className="rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50"
+              className="btn-outline"
             >
               {solutions.length > 1 ? `Download solution ${i + 1}` : "Download solution"}
             </a>
@@ -91,7 +88,7 @@ export default function ExamPage() {
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <div
             role="tablist"
-            className="inline-flex rounded-xl border border-ink-200 bg-white p-1"
+            className="inline-flex rounded-xl border border-ink-200 bg-white p-1 dark:border-ink-700 dark:bg-ink-900"
           >
             <button
               role="tab"
@@ -99,8 +96,8 @@ export default function ExamPage() {
               onClick={() => setTab("exam")}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 tab === "exam"
-                  ? "bg-ink-900 text-white"
-                  : "text-ink-600 hover:text-ink-900"
+                  ? "bg-ink-900 text-white dark:bg-ink-100 dark:text-ink-900"
+                  : "text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100"
               }`}
             >
               Exam paper
@@ -111,8 +108,8 @@ export default function ExamPage() {
               onClick={() => setTab("solution")}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                 tab === "solution"
-                  ? "bg-ink-900 text-white"
-                  : "text-ink-600 hover:text-ink-900"
+                  ? "bg-ink-900 text-white dark:bg-ink-100 dark:text-ink-900"
+                  : "text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100"
               }`}
             >
               Solution
@@ -120,15 +117,15 @@ export default function ExamPage() {
           </div>
 
           {tab === "solution" && solutions.length > 1 && (
-            <div className="inline-flex rounded-xl border border-ink-200 bg-white p-1">
+            <div className="inline-flex rounded-xl border border-ink-200 bg-white p-1 dark:border-ink-700 dark:bg-ink-900">
               {solutions.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setSolutionIndex(i)}
                   className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     solutionIndex === i
-                      ? "bg-ink-100 text-ink-900"
-                      : "text-ink-600 hover:text-ink-900"
+                      ? "bg-ink-100 text-ink-900 dark:bg-ink-700 dark:text-ink-100"
+                      : "text-ink-600 hover:text-ink-900 dark:text-ink-400 dark:hover:text-ink-100"
                   }`}
                 >
                   Part {i + 1}
@@ -140,7 +137,7 @@ export default function ExamPage() {
       )}
 
       {!showSolutionTab && hasSolution(exam) && (
-        <p className="mb-4 text-sm text-ink-500">
+        <p className="mb-4 text-sm text-ink-500 dark:text-ink-400">
           Viewing exam paper (solution included in same file).
         </p>
       )}

@@ -1,4 +1,5 @@
 import { Link, useParams } from "react-router-dom";
+import Breadcrumbs from "../components/Breadcrumbs";
 import ExamList from "../components/ExamList";
 import PageLoader, { PageError } from "../components/PageLoader";
 import { useCourse } from "../hooks/useCatalog";
@@ -13,7 +14,7 @@ export default function CoursePage() {
   if (!course) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-bold text-ink-900">
+        <h1 className="font-display text-2xl font-bold text-ink-900 dark:text-ink-100">
           Course not found
         </h1>
         <Link to="/" className="mt-4 inline-block text-accent-600 hover:underline">
@@ -25,28 +26,23 @@ export default function CoursePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
-      <nav className="mb-6 text-sm text-ink-500">
-        <Link to="/" className="hover:text-ink-800">
-          Courses
-        </Link>
-        <span className="mx-2">/</span>
-        <span className="text-ink-800">{course.code}</span>
-      </nav>
-
+      <Breadcrumbs
+        items={[
+          { label: "Courses", to: "/" },
+          { label: course.code },
+        ]}
+      />
       <header className="mb-10">
         <p className="text-sm font-semibold uppercase tracking-wide text-accent-600">
           {course.code}
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold text-ink-950 sm:text-4xl">
+        <h1 className="mt-1 font-display text-3xl font-bold text-ink-950 sm:text-4xl dark:text-ink-50">
           {course.title}
         </h1>
-        {course.faculty && (
-          <p className="mt-2 text-ink-500">{course.faculty}</p>
-        )}
       </header>
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold text-ink-800">
+        <h2 className="mb-4 text-lg font-semibold text-ink-800 dark:text-ink-200">
           Available exams
         </h2>
         <ExamList course={course} />

@@ -1,4 +1,6 @@
 import {
+  CopyObjectCommand,
+  DeleteObjectCommand,
   PutObjectCommand,
   S3Client,
   type PutObjectCommandInput,
@@ -80,4 +82,80 @@ export function buildExamObjectKey(
         ? "solution.pdf"
         : "exam.pdf";
   return `exams/${courseId}/${examId}/${suffix}`;
+}
+
+export function urlToR2Key(url: string, publicUrl: string): string | null {
+  const base = publicUrl.replace(/\/+$/, "");
+  if (url.startsWith(`${base}/`)) {
+    return decodeURIComponent(url.slice(base.length + 1));
+  }
+  if (url.startsWith("/")) {
+    return url.replace(/^\/+/, "");
+  }
+  try {
+    return new URL(url).pathname.replace(/^\/+/, "");
+  } catch {
+    return null;
+  }
+}
+
+function solutionPartFromKey(key: string): number | undefined {
+  const match = key.match(/\/solution-(\d+)\.pdf$/i);
+  return match ? Number(match[1]) : undefined;
+}
+
+async function copyObject(
+  client: S3Client,
+  config: R2Config,
+  sourceKey: string,
+  destKey: string,
+): Promise<void> {
+  if (sourceKey === destKey) return;
+
+  await client.send(
+    new CopyObjectCommand({
+      Bucket: config.bucketName,
+      CopySource: `${config.bucketName}/${encodeURIComponent(sourceKey).replace(/%2F/g, "/")}`,
+      Key: destKey,
+    }),
+  );
+}
+
+async function deleteObject(
+  client: S3Client,
+  config: R2Config,
+  key: string,
+): Promise<void> {
+  await client.send(
+    new DeleteObjectCommand({
+      Bucket: config.bucketName,
+      Key: key,
+    }),
+  );
+}
+
+export async function moveExamFileUrl(
+  client: S3Client,
+  config: R2Config,
+  sourceUrl: string,
+  toCourseId: string,
+  examId: string,
+  kind: "exam" | "solution",
+  part?: number,
+): Promise<string> {
+  const sourceKey = urlToR2Key(sourceUrl, config.publicUrl);
+  if (!sourceKey) {
+    throw new Error(`Cannot resolve R2 key for URL: ${sourceUrl}`);
+  }
+
+  const resolvedPart = part ?? solutionPartFromKey(sourceKey);
+  const destKey = buildExamObjectKey(toCourseId, examId, kind, resolvedPart);
+
+  if (sourceKey === destKey) {
+    return toPublicUrl(config, destKey);
+  }
+
+  await copyObject(client, config, sourceKey, destKey);
+  await deleteObject(client, config, sourceKey);
+  return toPublicUrl(config, destKey);
 }

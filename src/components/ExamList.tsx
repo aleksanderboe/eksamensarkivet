@@ -13,21 +13,21 @@ function ExamRow({ course, exam }: { course: Course; exam: Exam }) {
   return (
     <Link
       to={`/courses/${course.id}/exams/${exam.id}`}
-      className="flex items-center justify-between gap-4 rounded-xl border border-ink-200 bg-white px-5 py-4 transition-colors hover:border-ink-300 hover:bg-ink-50"
+      className="flex items-center justify-between gap-4 rounded-xl border border-ink-200 bg-white px-5 py-4 transition-colors hover:border-ink-300 hover:bg-ink-50 dark:border-ink-700 dark:bg-ink-900 dark:hover:border-ink-600 dark:hover:bg-ink-800"
     >
       <div>
-        <p className="font-medium text-ink-900">{examLabel(exam)}</p>
+        <p className="font-medium text-ink-900 dark:text-ink-100">{examLabel(exam)}</p>
         {extraNotes && (
-          <p className="mt-0.5 text-sm text-ink-500">{extraNotes}</p>
+          <p className="mt-0.5 text-sm text-ink-500 dark:text-ink-400">{extraNotes}</p>
         )}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {solution ? (
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
             {exam.solutionInline ? "Solution included" : "Has solution"}
           </span>
         ) : (
-          <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-medium text-ink-500">
+          <span className="rounded-full bg-ink-100 px-2.5 py-0.5 text-xs font-medium text-ink-500 dark:bg-ink-800 dark:text-ink-400">
             Exam only
           </span>
         )}
@@ -44,7 +44,7 @@ export default function ExamList({ course }: ExamListProps) {
 
   if (sorted.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed border-ink-300 bg-white px-6 py-12 text-center text-ink-500">
+      <p className="rounded-xl border border-dashed border-ink-300 bg-white px-6 py-12 text-center text-ink-500 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-400">
         No exams uploaded yet for this course.
       </p>
     );

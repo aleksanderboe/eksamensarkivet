@@ -13,7 +13,9 @@
     "seed": "tsx scripts/seed-supabase.ts",
     "add-admin": "tsx scripts/add-admin.ts",
     "migrate:r2": "tsx scripts/migrate-pdfs-to-r2.ts",
-    "migrate:r2:dry": "tsx scripts/migrate-pdfs-to-r2.ts --dry-run"
+    "migrate:r2:dry": "tsx scripts/migrate-pdfs-to-r2.ts --dry-run",
+    "import:exams": "tsx scripts/import-exams-folder.ts",
+    "import:exams:dry": "tsx scripts/import-exams-folder.ts --dry-run"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.812.0",

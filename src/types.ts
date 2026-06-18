@@ -80,3 +80,52 @@ export function examExtraNotes(exam: Exam): string | undefined {
 
   return undefined;
 }
+
+/** Standard exam id for a course/year/semester/type (matches upload form + catalog conventions). */
+export function buildExamId(
+  courseId: string,
+  year: number,
+  semester: Semester,
+  examType: ExamType,
+  order = 0,
+): string {
+  if (examType === "Resit") {
+    if (semester === "fall") return `${courseId}-${year}-fall-resit`;
+    return `${courseId}-${year}-resit`;
+  }
+  if (examType === "Practice exam") {
+    if (order >= 2) return `${courseId}-${year}-practice-sample`;
+    return `${courseId}-${year}-practice`;
+  }
+  if (courseId === "ELE300" && semester === "spring") {
+    return `${courseId}-${year}-spring`;
+  }
+  const base = `${courseId}-${year}-${semester}`;
+  return order > 0 ? `${base}-${order}` : base;
+}
+
+/** Prefer swapping the course prefix; fall back to buildExamId when the id does not match. */
+export function examIdForCourseChange(
+  oldId: string,
+  oldCourseId: string,
+  newCourseId: string,
+  year: number,
+  semester: Semester,
+  examType: ExamType,
+  order = 0,
+): string {
+  if (oldId.startsWith(`${oldCourseId}-`)) {
+    return `${newCourseId}${oldId.slice(oldCourseId.length)}`;
+  }
+  return buildExamId(newCourseId, year, semester, examType, order);
+}
+
+export function findAvailableExamId(baseId: string, existingIds: Iterable<string>): string {
+  const taken = new Set(existingIds);
+  if (!taken.has(baseId)) return baseId;
+  for (let n = 2; n <= 99; n++) {
+    const candidate = `${baseId}-${n}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+  throw new Error(`No available exam ID near ${baseId}`);
+}

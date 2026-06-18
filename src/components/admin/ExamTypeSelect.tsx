@@ -11,7 +11,7 @@ export default function ExamTypeSelect({
   id,
   value,
   onChange,
-  className = "mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900",
+  className = "select-field",
 }: ExamTypeSelectProps) {
   return (
     <select

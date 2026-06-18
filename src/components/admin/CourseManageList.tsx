@@ -23,7 +23,7 @@ export default function CourseManageList({ courses, onChange }: CourseManageList
     if (!q) return list;
 
     return list.filter((course) => {
-      const haystack = [course.id, course.code, course.title, course.faculty, course.description]
+      const haystack = [course.id, course.code, course.title, course.description]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -68,14 +68,14 @@ export default function CourseManageList({ courses, onChange }: CourseManageList
 
       <div className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <label className="text-sm text-ink-600 flex-1">
+          <label className="text-sm text-ink-600 flex-1 dark:text-ink-400">
             Search courses
             <input
               type="search"
-              placeholder="Code, title, faculty..."
+              placeholder="Code, title..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="mt-1 block w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+              className="mt-1 block w-full select-field"
             />
           </label>
           <p className="text-sm text-ink-500 pb-2.5">
@@ -105,36 +105,35 @@ export default function CourseManageList({ courses, onChange }: CourseManageList
               : "No courses match your search."}
           </p>
         ) : (
-          <div className="max-h-[min(28rem,60vh)] overflow-y-auto rounded-xl border border-ink-200">
+          <div className="max-h-[min(28rem,60vh)] overflow-y-auto rounded-xl border border-ink-200 dark:border-ink-700">
             <ul className="divide-y divide-ink-100">
               {filtered.map((course) => (
                 <li
                   key={course.id}
                   className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
-                    editingId === course.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50"
+                    editingId === course.id ? "bg-accent-500/5" : "bg-white hover:bg-ink-50 dark:bg-ink-900 dark:hover:bg-ink-800"
                   }`}
                 >
                   <div className="min-w-0">
-                    <p className="font-medium text-ink-900 truncate">
+                    <p className="font-medium text-ink-900 truncate dark:text-ink-100">
                       {course.code} — {course.title}
                     </p>
                     <p className="text-xs text-ink-400 truncate">
                       {course.id}
-                      {course.faculty && ` · ${course.faculty}`}
                       {` · ${course.exams.length} exam${course.exams.length === 1 ? "" : "s"}`}
                     </p>
                   </div>
                   <div className="flex shrink-0 gap-2">
                     <Link
                       to={`/courses/${course.id}`}
-                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white dark:border-ink-600 dark:text-ink-300 dark:hover:bg-ink-800"
                     >
                       View
                     </Link>
                     <button
                       type="button"
                       onClick={() => setEditingId(course.id)}
-                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white"
+                      className="rounded-lg border border-ink-200 px-3 py-1.5 text-sm text-ink-700 hover:bg-white dark:border-ink-600 dark:text-ink-300 dark:hover:bg-ink-800"
                     >
                       Edit
                     </button>

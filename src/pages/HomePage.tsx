@@ -13,8 +13,7 @@ export default function HomePage() {
     return courses.filter(
       (c) =>
         c.code.toLowerCase().includes(q) ||
-        c.title.toLowerCase().includes(q) ||
-        c.faculty?.toLowerCase().includes(q),
+        c.title.toLowerCase().includes(q),
     );
   }, [courses, query]);
 
@@ -26,14 +25,14 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10">
       <section className="mb-12">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-ink-950 sm:text-5xl">
+        <h1 className="font-display text-4xl font-bold tracking-tight text-ink-950 sm:text-5xl dark:text-ink-50">
           Practice with past exams
         </h1>
-        <div className="mt-6 flex flex-wrap gap-4 text-sm text-ink-500">
-          <span className="rounded-lg bg-white px-3 py-1.5 border border-ink-200">
+        <div className="mt-6 flex flex-wrap gap-4 text-sm text-ink-500 dark:text-ink-400">
+          <span className="rounded-lg bg-white px-3 py-1.5 border border-ink-200 dark:bg-ink-900 dark:border-ink-700">
             {courses.length} courses
           </span>
-          <span className="rounded-lg bg-white px-3 py-1.5 border border-ink-200">
+          <span className="rounded-lg bg-white px-3 py-1.5 border border-ink-200 dark:bg-ink-900 dark:border-ink-700">
             {totalExams} exams
           </span>
         </div>
@@ -49,17 +48,17 @@ export default function HomePage() {
           placeholder="Search by course code or title..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="mb-8 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-400 shadow-sm focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20"
+          className="mb-8 w-full input-field"
         />
 
         {filtered.length === 0 ? (
-          <p className="text-center text-ink-500 py-12">
+          <p className="text-center text-ink-500 py-12 dark:text-ink-400">
             No courses match &ldquo;{query}&rdquo;
           </p>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2">
+          <ul className="grid auto-rows-fr gap-5 sm:grid-cols-2">
             {filtered.map((course) => (
-              <li key={course.id}>
+              <li key={course.id} className="h-full">
                 <CourseCard course={course} />
               </li>
             ))}

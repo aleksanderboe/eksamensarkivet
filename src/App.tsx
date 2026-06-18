@@ -9,7 +9,7 @@ import HomePage from "./pages/HomePage";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col pt-16">
       <Header />
       <main className="flex-1">
         <Routes>
@@ -22,8 +22,8 @@ export default function App() {
           </Route>
         </Routes>
       </main>
-      <footer className="border-t border-ink-200 bg-white py-8 mt-12">
-        <div className="mx-auto max-w-5xl px-4 text-center text-sm text-ink-500">
+      <footer className="border-t border-ink-200 bg-white py-8 mt-12 dark:border-ink-800 dark:bg-ink-950">
+        <div className="mx-auto max-w-5xl px-4 text-center text-sm text-ink-500 dark:text-ink-400">
           Made by{" "}
           <a
             href="https://www.linkedin.com/in/aleksanderbo/"

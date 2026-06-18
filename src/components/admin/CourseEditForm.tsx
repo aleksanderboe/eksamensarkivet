@@ -15,7 +15,6 @@ export default function CourseEditForm({
 }: CourseEditFormProps) {
   const [code, setCode] = useState(course.code);
   const [title, setTitle] = useState(course.title);
-  const [faculty, setFaculty] = useState(course.faculty ?? "");
   const [description, setDescription] = useState(course.description ?? "");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +22,6 @@ export default function CourseEditForm({
   useEffect(() => {
     setCode(course.code);
     setTitle(course.title);
-    setFaculty(course.faculty ?? "");
     setDescription(course.description ?? "");
     setError(null);
   }, [course]);
@@ -52,7 +50,7 @@ export default function CourseEditForm({
         id: course.id,
         code: trimmedCode,
         title: trimmedTitle,
-        faculty: faculty.trim() || null,
+        faculty: null,
         description: description.trim() || null,
       });
       onSuccess();
@@ -70,7 +68,7 @@ export default function CourseEditForm({
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-ink-900">Edit {course.code}</p>
+          <p className="text-sm font-medium text-ink-900 dark:text-ink-100">Edit {course.code}</p>
           <p className="text-xs text-ink-500 mt-0.5">ID: {course.id}</p>
         </div>
         <button
@@ -84,41 +82,32 @@ export default function CourseEditForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-sm font-medium text-ink-700">Course code</label>
+          <label className="block text-sm font-medium text-ink-700 dark:text-ink-300">Course code</label>
           <input
             type="text"
             required
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-ink-700">Title</label>
+          <label className="block text-sm font-medium text-ink-700 dark:text-ink-300">Title</label>
           <input
             type="text"
             required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-ink-700">Faculty</label>
-          <input
-            type="text"
-            value={faculty}
-            onChange={(e) => setFaculty(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label className="block text-sm font-medium text-ink-700">Description</label>
+          <label className="block text-sm font-medium text-ink-700 dark:text-ink-300">Description</label>
           <textarea
             rows={2}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
         </div>
       </div>

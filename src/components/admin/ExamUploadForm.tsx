@@ -111,13 +111,13 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
 
   if (courses.length === 0) {
     return (
-      <div className="text-sm text-ink-600">
+      <div className="text-sm text-ink-600 dark:text-ink-400">
         <p>Add at least one course before uploading exams.</p>
         {onAddCourse && (
           <button
             type="button"
             onClick={onAddCourse}
-            className="mt-3 rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm font-medium text-ink-700 hover:bg-ink-50"
+            className="mt-3 btn-outline"
           >
             Go to Manage courses
           </button>
@@ -130,14 +130,14 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="course" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="course" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Course
           </label>
           <select
             id="course"
             value={courseId}
             onChange={(e) => setCourseId(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
+            className="mt-1 input-field"
           >
             {courses.map((c) => (
               <option key={c.id} value={c.id}>
@@ -148,7 +148,7 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
         </div>
 
         <div>
-          <label htmlFor="examId" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="examId" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Exam ID
           </label>
           <input
@@ -157,15 +157,15 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
             placeholder={suggestedExamId() || "e.g. MAT200-2026-spring"}
             value={examId}
             onChange={(e) => setExamId(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
+            className="mt-1 input-field"
           />
-          <p className="mt-1 text-xs text-ink-500">
+          <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
             Leave blank to auto-generate from course, year, and semester.
           </p>
         </div>
 
         <div>
-          <label htmlFor="year" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="year" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Year
           </label>
           <input
@@ -174,19 +174,19 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
             required
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
+            className="mt-1 input-field"
           />
         </div>
 
         <div>
-          <label htmlFor="semester" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="semester" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Semester
           </label>
           <select
             id="semester"
             value={semester}
             onChange={(e) => setSemester(e.target.value as Semester)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
+            className="mt-1 input-field"
           >
             <option value="spring">Spring</option>
             <option value="fall">Fall</option>
@@ -194,7 +194,7 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
         </div>
 
         <div>
-          <label htmlFor="order" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="order" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Sort order
           </label>
           <input
@@ -202,15 +202,15 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
             type="number"
             value={order}
             onChange={(e) => setOrder(Number(e.target.value))}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900"
+            className="mt-1 input-field"
           />
-          <p className="mt-1 text-xs text-ink-500">
+          <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
             Use when multiple exams share the same year and semester.
           </p>
         </div>
 
         <div>
-          <label htmlFor="examType" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="examType" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Exam type
           </label>
           <ExamTypeSelect id="examType" value={examType} onChange={setExamType} />
@@ -219,7 +219,7 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="examFile" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="examFile" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Exam PDF
           </label>
           <input
@@ -228,12 +228,12 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
             accept="application/pdf"
             required
             onChange={(e) => setExamFile(e.target.files?.[0] ?? null)}
-            className="mt-1 block w-full text-sm text-ink-600"
+            className="mt-1 block w-full text-sm text-ink-600 dark:text-ink-400"
           />
         </div>
 
         <div>
-          <label htmlFor="solutionFile" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="solutionFile" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Solution PDF (optional)
           </label>
           <input
@@ -242,12 +242,12 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
             accept="application/pdf"
             disabled={solutionInline}
             onChange={(e) => setSolutionFile(e.target.files?.[0] ?? null)}
-            className="mt-1 block w-full text-sm text-ink-600 disabled:opacity-50"
+            className="mt-1 block w-full text-sm text-ink-600 disabled:opacity-50 dark:text-ink-400"
           />
         </div>
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-ink-700">
+      <label className="flex items-center gap-2 text-sm text-ink-700 dark:text-ink-300">
         <input
           type="checkbox"
           checked={solutionInline}
@@ -257,10 +257,10 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
       </label>
 
       {error && (
-        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>
+        <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-400">{error}</p>
       )}
       {success && (
-        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <p className="rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
           {success}
         </p>
       )}
@@ -268,7 +268,7 @@ export default function ExamUploadForm({ courses, onSuccess, onAddCourse }: Exam
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-xl bg-ink-900 px-5 py-3 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60"
+        className="rounded-xl bg-ink-900 px-5 py-3 text-sm font-medium text-white hover:bg-ink-800 disabled:opacity-60 dark:bg-ink-100 dark:text-ink-900 dark:hover:bg-ink-200"
       >
         {submitting ? "Uploading..." : "Upload exam"}
       </button>

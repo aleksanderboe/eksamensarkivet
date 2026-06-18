@@ -8,7 +8,6 @@ interface CourseCreateFormProps {
 export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
   const [code, setCode] = useState("");
   const [title, setTitle] = useState("");
-  const [faculty, setFaculty] = useState("");
   const [description, setDescription] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,14 +39,12 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
         id,
         code: trimmedCode,
         title: trimmedTitle,
-        faculty: faculty.trim() || null,
         description: description.trim() || null,
       });
 
       setSuccess(`Created course "${trimmedCode}".`);
       setCode("");
       setTitle("");
-      setFaculty("");
       setDescription("");
       onSuccess();
     } catch (err) {
@@ -60,17 +57,17 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
   const previewId = code.trim() ? courseIdFromCode(code) : "";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-ink-200 bg-ink-50/50 p-5">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-ink-200 bg-ink-50/50 p-5 dark:border-ink-700 dark:bg-ink-900/50">
       <div>
-        <h3 className="text-sm font-semibold text-ink-900">Add new course</h3>
-        <p className="mt-1 text-xs text-ink-500">
+        <h3 className="text-sm font-semibold text-ink-900 dark:text-ink-100">Add new course</h3>
+        <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
           Course ID is generated from the code (e.g. ELE200).
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="courseCode" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="courseCode" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Course code
           </label>
           <input
@@ -80,7 +77,7 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
             placeholder="e.g. ELE200"
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
           {previewId && (
             <p className="mt-1 text-xs text-ink-500">ID: {previewId}</p>
@@ -88,7 +85,7 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
         </div>
 
         <div>
-          <label htmlFor="courseTitle" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="courseTitle" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Title
           </label>
           <input
@@ -98,26 +95,12 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
             placeholder="e.g. Electrical Engineering 1"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="courseFaculty" className="block text-sm font-medium text-ink-700">
-            Faculty
-          </label>
-          <input
-            id="courseFaculty"
-            type="text"
-            placeholder="Optional"
-            value={faculty}
-            onChange={(e) => setFaculty(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
-          />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label htmlFor="courseDescription" className="block text-sm font-medium text-ink-700">
+          <label htmlFor="courseDescription" className="block text-sm font-medium text-ink-700 dark:text-ink-300">
             Description
           </label>
           <textarea
@@ -126,7 +109,7 @@ export default function CourseCreateForm({ onSuccess }: CourseCreateFormProps) {
             placeholder="Optional short description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="mt-1 w-full rounded-xl border border-ink-200 bg-white px-4 py-2.5 text-ink-900"
+            className="mt-1 select-field"
           />
         </div>
       </div>
