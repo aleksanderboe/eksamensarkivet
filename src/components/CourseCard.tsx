@@ -7,9 +7,7 @@ interface CourseCardProps {
 
 export default function CourseCard({ course }: CourseCardProps) {
   const examCount = course.exams.length;
-  const withSolutions = course.exams.filter(
-    (e) => e.solutionFile || e.solutionInline,
-  ).length;
+  
 
   return (
     <Link
@@ -29,9 +27,6 @@ export default function CourseCard({ course }: CourseCardProps) {
           {examCount} {examCount === 1 ? "exam" : "exams"}
         </span>
       </div>
-      <p className="mt-auto pt-4 text-xs text-ink-500 dark:text-ink-400">
-        {withSolutions} with solutions
-      </p>
     </Link>
   );
 }
